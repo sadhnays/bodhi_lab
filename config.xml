@@ -1,7 +1,7 @@
 <?xml version='1.0' encoding='utf-8'?>
 <widget android-versionCode="51100" id="com.moodle.moodlemobile" ios-CFBundleVersion="5.1.1.0" version="5.1.1" versionCode="51100" xmlns="http://www.w3.org/ns/widgets" xmlns:android="http://schemas.android.com/apk/res/android" xmlns:cdv="http://cordova.apache.org/ns/1.0">
-    <name>Moodle</name>
-    <description>Moodle official app</description>
+    <name>Bodhi MEDLEARN</name>
+    <description>Bodhi MEDLEARN</description>
     <author email="mobile@moodle.com" href="http://moodle.com">Moodle Mobile team</author>
     <content src="index.html" />
     <access origin="*" />
@@ -84,6 +84,8 @@
         </config-file>
     </platform>
     <platform name="ios">
+        <preference name="scheme" value="https" />
+        <preference name="Hostname" value="nursingcourses.bodhihealthedu.org" />
         <resource-file src="GoogleService-Info.plist" />
         <edit-config file="*-Info.plist" mode="merge" target="NSCameraUsageDescription">
             <string>We need camera access to take pictures so you can use them for changing your profile picture, attach them in your tasks submission and share them with the teachers.</string>

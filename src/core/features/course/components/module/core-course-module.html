@@ -68,15 +68,15 @@
                                         [showManualCompletion]="showManualCompletion"
                                         (completionChanged)="completionChanged.emit($event)" />
                                 }
-
+                                <!-- Remove Linke button -->
                                 <!-- Button defined by the module handler. -->
                                 @if (module.handlerData.button) {
-                                    <ion-button fill="clear" class="core-module-button-more core-animate-show-hide"
+                                    <!-- <ion-button fill="clear" class="core-module-button-more core-animate-show-hide"
                                         [hidden]="module.handlerData.button.hidden || module.handlerData.spinner"
                                         (click)="buttonClicked($event)"
                                         [attr.aria-label]="module.handlerData.button.label | translate:{$a: module.handlerData.title}">
                                         <ion-icon [name]="module.handlerData.button.icon" slot="icon-only" aria-hidden="true" />
-                                    </ion-button>
+                                    </ion-button> -->
                                 }
                             </div>
                         }

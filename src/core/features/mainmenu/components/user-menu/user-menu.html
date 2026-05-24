@@ -22,7 +22,8 @@
                         <ion-label>
                             <!-- Show site logo. -->
                             <core-site-logo [hideOnError]="true" siteNameMode="p" />
-                            <a [href]="siteUrl" core-link class="core-usermenu-siteurl">{{ siteUrl }}</a>
+                            <!-- reomve Site url Display -->
+                            <!-- <a [href]="siteUrl" core-link class="core-usermenu-siteurl">{{ siteUrl }}</a> -->
                         </ion-label>
                     </ion-item>
                 } @else {
@@ -43,7 +44,7 @@
                 </ion-item>
             }
 
-            <ion-item button *ngFor="let handler of handlers" (click)="handlerClicked($event, handler)"
+            <!-- <ion-item button *ngFor="let handler of handlers" (click)="handlerClicked($event, handler)"
                 [class]="['ion-text-wrap', 'core-user-menu-handler', handler.class]" [hidden]="handler.hidden"
                 [attr.aria-label]="handler.title | translate" [detail]="true">
                 @if (handler.icon) {
@@ -65,7 +66,7 @@
                         <ion-spinner slot="end" [attr.aria-label]="'core.loading' | translate" />
                     }
                 }
-            </ion-item>
+            </ion-item> -->
 
             <ion-item button *ngFor="let handler of accountHandlers; let first = first"
                 (click)="handlerClicked($event, handler)"

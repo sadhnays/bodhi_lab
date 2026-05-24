@@ -124,9 +124,9 @@ export default class CoreLoginSitePage implements OnInit {
                 this.initOnboarding();
             }
         }
-
-        this.showScanQR = CoreLoginHelper.displayQRInSiteScreen();
-
+         // reomve Show Scan QR
+        // this.showScanQR = CoreLoginHelper.displayQRInSiteScreen();
+        this.showScanQR = false;
         this.siteForm = this.formBuilder.group({
             siteUrl: [url, this.moodleUrlValidator()],
         });

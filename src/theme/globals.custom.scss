@@ -3,3 +3,12 @@
  * ----------------------------------------------------------------------------
  * Place here all custom app variables.
  */
+.disabled-later-btn {
+    opacity: 0.4 !important;
+    font-weight: normal !important;
+}
+
+// Normal view jab update optional ho
+.normal-later-btn {
+    color: var(--ion-color-medium) !important;
+}

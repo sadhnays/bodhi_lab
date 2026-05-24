@@ -1,6 +1,7 @@
 {
     "app_id": "com.moodle.moodlemobile",
-    "appname": "Moodle Mobile",
+    "removeaccountonlogout": true,
+    "appname": "Boodhi MEDLEARN",
     "versioncode": 51100,
     "versionname": "5.1.1",
     "cache_update_frequency_usually": 420000,
