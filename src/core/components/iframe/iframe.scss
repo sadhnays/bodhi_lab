@@ -27,6 +27,11 @@
 
     .core-iframe-container {
         display: block;
+        width: 100%;
+    }
+
+    iframe {
+        width: 100% !important;
     }
 
     .core-iframe-help {

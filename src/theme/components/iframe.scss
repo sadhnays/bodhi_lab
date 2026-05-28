@@ -85,3 +85,21 @@ body.core-iframe-fullscreen {
         height: 0 !important;
     }
 }
+
+// In fullscreen, force all parent elements of core-iframe to take full width.
+body.core-iframe-fullscreen {
+    core-compile-html,
+    core-compile-html > *,
+    core-site-plugins-plugin-content,
+    core-site-plugins-plugin-content core-loading,
+    core-site-plugins-plugin-content core-compile-html {
+        width: 100% !important;
+        max-width: 100% !important;
+    }
+
+    // Override inline height:100% on the wrapper div from H5P plugin template.
+    core-compile-html ng-component > div {
+        width: 100% !important;
+        height: auto !important;
+    }
+}
