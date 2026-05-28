@@ -84,4 +84,32 @@ body.core-iframe-fullscreen {
         opacity: 0 !important;
         height: 0 !important;
     }
+
+    // Force pages and outlets to take up the full screen height
+    ion-app > ion-router-outlet > .ion-page:not(page-core-mainmenu),
+    ion-app > ion-router-outlet > page-core-mainmenu > ion-tabs.placement-side > .tabs-inner,
+    ion-app > ion-modal > .ion-page {
+        height: 100% !important;
+    }
+
+    // Force ion-content to remove all safe areas and paddings in fullscreen
+    ion-content {
+        --padding-top: 0px !important;
+        --padding-bottom: 0px !important;
+        --padding-left: 0px !important;
+        --padding-right: 0px !important;
+        --ion-safe-area-top: 0px !important;
+        --ion-safe-area-bottom: 0px !important;
+        --ion-safe-area-left: 0px !important;
+        --ion-safe-area-right: 0px !important;
+    }
+
+    // Force limited-width contents to fill 100% width in fullscreen
+    ion-content.limited-width > :not([slot]) {
+        max-width: none !important;
+        margin: 0 !important;
+        padding: 0 !important;
+        width: 100% !important;
+        height: 100% !important;
+    }
 }

@@ -329,6 +329,16 @@ export class CoreIframeComponent implements OnChanges, OnDestroy {
             this.fullscreen = !this.fullscreen;
         }
 
+        // eslint-disable-next-line no-console
+        console.log(
+            'CoreIframeComponent: toggleFullscreen called, enable:',
+            enable,
+            'fullscreen:',
+            this.fullscreen,
+            'iframeHeight:',
+            this.iframeHeight,
+        );
+
         this.fullscreen ? StatusBar.hide() : StatusBar.show();
 
         if (this.style) {
@@ -343,6 +353,11 @@ export class CoreIframeComponent implements OnChanges, OnDestroy {
 
         const iframe = this.iframe();
         if (notifyIframe && iframe) {
+            // eslint-disable-next-line no-console
+            console.log(
+                'CoreIframeComponent: sending postMessage to iframe, body has class core-iframe-fullscreen:',
+                document.body.classList.contains('core-iframe-fullscreen'),
+            );
             iframe.contentWindow?.postMessage(
                 this.fullscreen ? 'enterFullScreen' : 'exitFullScreen',
                 '*',
@@ -356,9 +371,21 @@ export class CoreIframeComponent implements OnChanges, OnDestroy {
      * @param event Event.
      */
     protected async onIframeMessage(event: MessageEvent): Promise<void> {
-        if (event.data == 'enterFullScreen' && this.showFullscreenOnToolbar && !this.fullscreen) {
+        // eslint-disable-next-line no-console
+        console.log(
+            'CoreIframeComponent: received message from iframe:',
+            event.data,
+            'origin:',
+            event.origin,
+        );
+        const action = typeof event.data === 'string' ? event.data : event.data?.action;
+        if (action === 'enterFullScreen' && this.showFullscreenOnToolbar && !this.fullscreen) {
+            // eslint-disable-next-line no-console
+            console.log('CoreIframeComponent: enterFullScreen requested from iframe message');
             this.toggleFullscreen(true, false);
-        } else if (event.data == 'exitFullScreen' && this.fullscreen) {
+        } else if (action === 'exitFullScreen' && this.fullscreen) {
+            // eslint-disable-next-line no-console
+            console.log('CoreIframeComponent: exitFullScreen requested from iframe message');
             this.toggleFullscreen(false, false);
         }
     }
